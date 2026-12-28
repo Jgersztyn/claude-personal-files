@@ -6,7 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A personal library of **Claude Code assets** — skills and agents encoding JG's
 (Jason Gersztyn) working standards. It contains no application source, no build
-system, no test suite, no CI, and no package manifest. Every file is Markdown.
+system, no test suite, no CI, and no package manifest. Almost every file is
+Markdown; `training-materials/code-review-comments/` also holds an HTML example.
 
 "Correct" here means *the documented standard is unambiguous and self-consistent*,
 not *the code compiles*. Review changes as an editor would, not as a compiler.
@@ -29,8 +30,9 @@ python -c "
 import re,os,glob
 for f in (glob.glob('skills/*/SKILL.md')+glob.glob('agents/*.md')
           +glob.glob('code-samples/*.md')
+          +glob.glob('project-templates/*.md')
           +glob.glob('training-materials/**/*.md',recursive=True)):
-    for m in re.findall(r'\.\./\.\./[\w/.-]+\.md', open(f,encoding='utf-8').read()):
+    for m in re.findall(r'(?:\.\./)+[\w/.-]+\.md', open(f,encoding='utf-8').read()):
         t=os.path.normpath(os.path.join(os.path.dirname(f),m))
         print(('OK  ' if os.path.exists(t) else 'DEAD'),f,'->',m)"
 ```
@@ -38,8 +40,9 @@ for f in (glob.glob('skills/*/SKILL.md')+glob.glob('agents/*.md')
 ## Architecture: the skill + companion-reference split
 
 This is the one structural decision that spans multiple files, and it is
-deliberate. Each skill is paired with a supporting file that lives in a
-**separate top-level directory**, never inside the skill folder:
+deliberate. Each skill, except the `jg-task-organizer` template stub, is paired
+with a supporting file that lives in a **separate top-level directory**, never
+inside the skill folder:
 
 | Skill | Companion reference | Holds |
 |---|---|---|
