@@ -258,9 +258,8 @@ Then split into one `Map<Feature>Endpoints` per feature.
   }
   ```
 - **`Directory.Build.props`:** `TargetFramework`, `Nullable` and `ImplicitUsings` for every project.
-- **`Directory.Packages.props`:** central package management. Projects reference packages without a version. Use
-  PowerShell's `ConvertFrom-Json` on `dotnet package search <id> --exact-match --format json` to find the latest
-  versions, because Python isn't installed.
+- **`Directory.Packages.props`:** central package management. Projects reference packages without a version. Find the
+  latest versions with `dotnet package search <id> --exact-match --format json`.
 - **`.editorconfig`:** scoped to `*.cs` and the project files, so the UI keeps its own tooling. It sets 4-space
   indents (2 for project files), Allman braces, file-scoped namespaces, PascalCase for private static readonly fields
   and `_camelCase` for other private fields. These rules are IDE-only. Ask before turning on

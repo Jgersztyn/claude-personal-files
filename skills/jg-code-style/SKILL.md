@@ -355,7 +355,7 @@ library may omit presentation entirely.
     pulls dependencies via `Provider.GetRequiredService<T>()`.
 - **Test naming**:
   - Pure-function unit tests: `MethodName_ShouldDoX_IfCondition`
-    (e.g., `ParseTimestamp_ShouldReturnCorrectValue_WhenInputIsValid`).
+    (e.g., `ParseTimestamp_ShouldReturnCorrectValue_IfInputIsValid`).
   - End-to-end / UI: behavior-narrative
     (`AddingTwoNumbersProducesCorrectResult`,
     `DivideByZeroProducesHelpfulMessage`).

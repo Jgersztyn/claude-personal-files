@@ -1,12 +1,11 @@
 ---
 name: jg-task-organizer
-description: Organize tasks according to JG's task organization standard. Use when planning, prioritizing, grouping, sequencing or tracking tasks, and especially when the user references "my task organizer", "organize my tasks", or "my task standard".
+description: Placeholder for JG's task organization standard, which is not written yet. It holds no rules, so do not load it to plan or organize tasks.
 ---
 
 # JG Task Organizer
 
-Organizes tasks the way JG prefers. This skill is self-contained — the
-standard is stated inline.
+Will hold JG's task organization standard. No rules are defined yet.
 
 > **Status: template.** Structure only. Detailed rules will be added
 > as the standard is defined.
@@ -45,7 +44,7 @@ not force-fitted.)*
 
 ## Further Reading
 
-No companion reference yet. This skill is complete on its own.
+No companion reference yet.
 
 ---
 

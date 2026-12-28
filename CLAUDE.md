@@ -34,8 +34,9 @@ import re,os,glob
 for f in (glob.glob('skills/*/SKILL.md')+glob.glob('agents/*.md')
           +glob.glob('code-samples/*.md')
           +glob.glob('personas/**/*.md',recursive=True)
+          +glob.glob('project-templates/*.md')
           +glob.glob('training-materials/**/*.md',recursive=True)):
-    for m in re.findall(r'\.\./\.\./[\w/.-]+\.md', open(f,encoding='utf-8').read()):
+    for m in re.findall(r'(?:\.\./)+[\w/.-]+\.md', open(f,encoding='utf-8').read()):
         t=os.path.normpath(os.path.join(os.path.dirname(f),m))
         print(('OK  ' if os.path.exists(t) else 'DEAD'),f,'->',m)"
 ```
@@ -55,8 +56,9 @@ get. It clones and posts nothing.
 ## Architecture: the skill + companion-reference split
 
 This is the one structural decision that spans multiple files, and it is
-deliberate. Each skill is paired with a supporting file that lives in a
-**separate top-level directory**, never inside the skill folder:
+deliberate. Each skill, except the `jg-task-organizer` template stub, is paired
+with a supporting file that lives in a **separate top-level directory**, never
+inside the skill folder:
 
 | Skill | Companion reference | Holds |
 |---|---|---|
